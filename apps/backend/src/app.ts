@@ -39,7 +39,9 @@ export function createApp() {
   const allowedHosts = new Set([`127.0.0.1:${cfg.port}`, `localhost:${cfg.port}`, ...extra]);
   // Signed links to private Reel files are served by the Supabase project (preview in <video>, thumbnails)
   const sbOrigin = cfg.supabase.url ? ` ${new URL(cfg.supabase.url).origin}` : '';
-  const devOrigins = new Set([`http://127.0.0.1:${cfg.port}`, `http://localhost:${cfg.port}`, 'http://127.0.0.1:5173', 'http://localhost:5173']);
+  // Hosted: the Netlify site origin(s) that proxy /api here, e.g. NEXUS_ALLOWED_ORIGINS=https://your-site.netlify.app
+  const extraOrigins = (process.env.NEXUS_ALLOWED_ORIGINS ?? '').split(',').map((o) => o.trim().replace(/\/+$/, '')).filter(Boolean);
+  const devOrigins = new Set([...extraOrigins, `http://127.0.0.1:${cfg.port}`, `http://localhost:${cfg.port}`, 'http://127.0.0.1:5173', 'http://localhost:5173']);
 
   app.use((req, res, next) => {
     if (!allowedHosts.has(String(req.headers.host))) return res.status(421).send('Misdirected request');

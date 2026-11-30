@@ -22,7 +22,8 @@ export function getConfig() {
   return {
     root: ROOT,
     port: num('NEXUS_PORT', 4600),
-    host: '127.0.0.1',
+    /** Bind address. Local default 127.0.0.1; a hosted backend sets NEXUS_HOST=0.0.0.0 behind its HTTPS proxy. */
+    host: str('NEXUS_HOST', '127.0.0.1'),
     timezone: str('NEXUS_TIMEZONE', 'Asia/Kolkata'),
     paths: {
       data: dataDir,

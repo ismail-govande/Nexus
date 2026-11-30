@@ -1,0 +1,18 @@
+# NEXUS frontend on Netlify. The backend runs elsewhere (a persistent Node host); Netlify proxies /api to it so the
+# browser sees ONE site: the httpOnly SameSite=Strict session cookies keep working and no CORS is opened.
+# Set NEXUS_API_ORIGIN in Netlify (Site settings -> Environment variables), e.g. https://<your-backend-host>. No trailing slash.
+[build]
+  command = "if [ -z \"$NEXUS_API_ORIGIN\" ]; then echo 'Set NEXUS_API_ORIGIN in Netlify environment variables'; exit 1; fi; npm run web:build && printf '/api/*  %s/api/:splat  200\\n/*  /index.html  200\\n' \"$NEXUS_API_ORIGIN\" > dist-web/_redirects"
+  publish = "dist-web"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # The desktop shell is not needed to build the web UI
+  ELECTRON_SKIP_BINARY_DOWNLOAD = "1"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
