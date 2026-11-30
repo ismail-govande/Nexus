@@ -1,0 +1,23 @@
+node_modules/
+dist/
+dist-web/
+dist-electron/
+
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+
+# Local data (database, backups, exports, biometric templates)
+data/database/*
+!data/database/.gitkeep
+data/backups/
+data/exports/*
+!data/exports/.gitkeep
+data/reports/*
+!data/reports/.gitkeep
+data/logs/
+
+.DS_Store
+*.log
+coverage/

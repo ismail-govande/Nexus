@@ -1,0 +1,57 @@
+{
+  "name": "creator-loom-nexus",
+  "productName": "NEXUS",
+  "version": "0.1.0",
+  "private": true,
+  "description": "NEXUS — The Creator Loom AI Operating System. Your Intelligence. Your Agents. Your Command Centre. Web app with a persistent backend (multi-agent orchestrator, daily international lead generation); Electron is an optional desktop shell.",
+  "type": "module",
+  "main": "dist-electron/main.cjs",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "setup": "tsx apps/backend/src/cli/setup.ts",
+    "backend": "tsx apps/backend/src/server.ts",
+    "web:dev": "vite --config apps/web/vite.config.ts",
+    "web:build": "vite build --config apps/web/vite.config.ts",
+    "desktop:build": "node apps/desktop/build.mjs",
+    "desktop": "npm run web:build && npm run desktop:build && electron .",
+    "desktop:capture": "npm run desktop:build && electron . --capture=data/exports/nexus-window.png",
+    "leads:run": "tsx apps/backend/src/cli/leads.ts run",
+    "leads:import": "tsx apps/backend/src/cli/leads.ts import",
+    "leads:report": "tsx apps/backend/src/cli/leads.ts report",
+    "leads:status": "tsx apps/backend/src/cli/leads.ts status",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.12.0",
+    "@supabase/supabase-js": "2.119.2",
+    "better-sqlite3": "^13.2.0",
+    "croner": "^11.0.1",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "motion": "^14.14.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.5.17",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "electron": "^45.4.1",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.1"
+  },
+  "homepage": "https://thecreatorloom.netlify.app",
+  "author": "The Creator Loom"
+}
